@@ -1,0 +1,2468 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20253.26.0206.0336                               -->
+<workbook original-version='18.1' source-build='2025.3.3 (20253.26.0206.0336)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <ParameterAction />
+    <ParameterActionClearSelection />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='high_value_customer_predictions' inline='true' name='federated.06t0wox1qly6ho18h6oep0426rcj' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='high_value_customer_predictions' name='textscan.07ltozm0h0r8zz14ae3uu0mumtty'>
+            <connection class='textscan' directory='C:/Users/Ashwani Patra/OneDrive/Documents' filename='high_value_customer_predictions.csv' password='' server='' />
+          </named-connection>
+          <named-connection caption='customer_feature' name='textscan.11yklz30ds8vnw13zvtpl0suer2w'>
+            <connection class='textscan' directory='C:/Users/Ashwani Patra/OneDrive/Documents' filename='customer_feature.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='textscan.07ltozm0h0r8zz14ae3uu0mumtty' name='high_value_customer_predictions.csv' table='[high_value_customer_predictions#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='real' name='total_orders' ordinal='0' />
+              <column datatype='real' name='total_spent' ordinal='1' />
+              <column datatype='real' name='recency_days' ordinal='2' />
+              <column datatype='real' name='avg_order_value' ordinal='3' />
+              <column datatype='real' name='tenure_days' ordinal='4' />
+              <column datatype='real' name='order_frequency' ordinal='5' />
+              <column datatype='integer' name='churn' ordinal='6' />
+              <column datatype='integer' name='high_value_customer' ordinal='7' />
+              <column datatype='real' name='probability' ordinal='8' />
+              <column datatype='integer' name='prediction' ordinal='9' />
+            </columns>
+          </relation>
+          <relation connection='textscan.11yklz30ds8vnw13zvtpl0suer2w' name='customer_feature.csv' table='[customer_feature#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='string' name='customer_unique_id' ordinal='0' />
+              <column datatype='integer' name='total_orders' ordinal='1' />
+              <column datatype='real' name='total_spent' ordinal='2' />
+              <column datatype='datetime' name='first_purchase_date' ordinal='3' />
+              <column datatype='datetime' name='last_purchase_date' ordinal='4' />
+              <column datatype='integer' name='recency_days' ordinal='5' />
+              <column datatype='string' name='value_segment' ordinal='6' />
+              <column datatype='real' name='avg_order_value' ordinal='7' />
+              <column datatype='integer' name='tenure_days' ordinal='8' />
+              <column datatype='real' name='order_frequency' ordinal='9' />
+              <column datatype='integer' name='churn' ordinal='10' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[avg_order_value (customer_feature.csv)]' value='[customer_feature.csv].[avg_order_value]' />
+          <map key='[avg_order_value]' value='[high_value_customer_predictions.csv].[avg_order_value]' />
+          <map key='[churn (customer_feature.csv)]' value='[customer_feature.csv].[churn]' />
+          <map key='[churn]' value='[high_value_customer_predictions.csv].[churn]' />
+          <map key='[customer_unique_id]' value='[customer_feature.csv].[customer_unique_id]' />
+          <map key='[first_purchase_date]' value='[customer_feature.csv].[first_purchase_date]' />
+          <map key='[high_value_customer]' value='[high_value_customer_predictions.csv].[high_value_customer]' />
+          <map key='[last_purchase_date]' value='[customer_feature.csv].[last_purchase_date]' />
+          <map key='[order_frequency (customer_feature.csv)]' value='[customer_feature.csv].[order_frequency]' />
+          <map key='[order_frequency]' value='[high_value_customer_predictions.csv].[order_frequency]' />
+          <map key='[prediction]' value='[high_value_customer_predictions.csv].[prediction]' />
+          <map key='[probability]' value='[high_value_customer_predictions.csv].[probability]' />
+          <map key='[recency_days (customer_feature.csv)]' value='[customer_feature.csv].[recency_days]' />
+          <map key='[recency_days]' value='[high_value_customer_predictions.csv].[recency_days]' />
+          <map key='[tenure_days (customer_feature.csv)]' value='[customer_feature.csv].[tenure_days]' />
+          <map key='[tenure_days]' value='[high_value_customer_predictions.csv].[tenure_days]' />
+          <map key='[total_orders (customer_feature.csv)]' value='[customer_feature.csv].[total_orders]' />
+          <map key='[total_orders]' value='[high_value_customer_predictions.csv].[total_orders]' />
+          <map key='[total_spent (customer_feature.csv)]' value='[customer_feature.csv].[total_spent]' />
+          <map key='[total_spent]' value='[high_value_customer_predictions.csv].[total_spent]' />
+          <map key='[value_segment]' value='[customer_feature.csv].[value_segment]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_orders</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_orders]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>total_orders</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_spent</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_spent]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>total_spent</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>recency_days</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[recency_days]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>recency_days</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_order_value</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_order_value]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>avg_order_value</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tenure_days</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tenure_days]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>tenure_days</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>order_frequency</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[order_frequency]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>order_frequency</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>churn</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[churn]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>churn</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>high_value_customer</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[high_value_customer]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>high_value_customer</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>probability</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[probability]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>probability</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>prediction</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[prediction]</local-name>
+            <parent-name>[high_value_customer_predictions.csv]</parent-name>
+            <remote-alias>prediction</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>customer_unique_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[customer_unique_id]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>customer_unique_id</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_orders</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[total_orders (customer_feature.csv)]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>total_orders</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_spent</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_spent (customer_feature.csv)]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>total_spent</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>first_purchase_date</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[first_purchase_date]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>first_purchase_date</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>last_purchase_date</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[last_purchase_date]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>last_purchase_date</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>recency_days</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[recency_days (customer_feature.csv)]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>recency_days</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>value_segment</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[value_segment]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>value_segment</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_order_value</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_order_value (customer_feature.csv)]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>avg_order_value</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tenure_days</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[tenure_days (customer_feature.csv)]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>tenure_days</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>order_frequency</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[order_frequency (customer_feature.csv)]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>order_frequency</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>churn</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[churn (customer_feature.csv)]</local-name>
+            <parent-name>[customer_feature.csv]</parent-name>
+            <remote-alias>churn</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='TP' datatype='integer' name='[Calculation_0631439277973504]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+      </column>
+      <column caption='TN' datatype='integer' name='[Calculation_0631439278272513]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [prediction] = 0 AND [high_value_customer] = 0 THEN 1 ELSE 0 END' />
+      </column>
+      <column caption='FP' datatype='integer' name='[Calculation_0631439278657538]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 0 THEN 1 ELSE 0 END' />
+      </column>
+      <column caption='FN' datatype='integer' name='[Calculation_0631439278768131]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [prediction] = 0 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+      </column>
+      <column caption='accuracy' datatype='real' default-format='p0.00%' name='[Calculation_0631439279230980]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278272513])) /&#13;&#10;(SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278272513]) + SUM([Calculation_0631439278657538]) + SUM([Calculation_0631439278768131]))' />
+      </column>
+      <column caption='precision' datatype='real' default-format='p0.00%' name='[Calculation_0631439279751173]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278657538]))' />
+      </column>
+      <column caption='recall' datatype='real' default-format='p0.00%' name='[Calculation_0631439279861766]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278768131]))' />
+      </column>
+      <column caption='f1 score' datatype='real' default-format='p0.00%' name='[Calculation_0631439279939591]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='2 * ( &#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278657538]))) *&#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278768131])))&#13;&#10;)&#13;&#10;/&#13;&#10;(&#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278657538]))) +&#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278768131])))&#13;&#10;)' />
+      </column>
+      <column caption='TOTAL CUSTOMER' datatype='integer' name='[Calculation_0631439315230732]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNTD([customer_unique_id])' />
+      </column>
+      <column caption='customer_feature.csv' datatype='table' name='[__tableau_internal_object_id__].[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]' role='measure' type='quantitative' />
+      <column caption='high_value_customer_predictions.csv' datatype='table' name='[__tableau_internal_object_id__].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' role='measure' type='quantitative' />
+      <column caption='Avg Order Value (Customer Feature.Csv)' datatype='real' name='[avg_order_value (customer_feature.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg Order Value' datatype='real' name='[avg_order_value]' role='measure' type='quantitative' />
+      <column caption='Churn (Customer Feature.Csv)' datatype='integer' name='[churn (customer_feature.csv)]' role='measure' type='quantitative' />
+      <column caption='Churn' datatype='integer' name='[churn]' role='measure' type='quantitative' />
+      <column caption='Customer Unique Id' datatype='string' name='[customer_unique_id]' role='dimension' type='nominal' />
+      <column caption='First Purchase Date' datatype='datetime' name='[first_purchase_date]' role='dimension' type='ordinal' />
+      <column caption='High Value Customer' datatype='integer' name='[high_value_customer]' role='measure' type='quantitative' />
+      <column caption='Last Purchase Date' datatype='datetime' name='[last_purchase_date]' role='dimension' type='ordinal' />
+      <column caption='Order Frequency (Customer Feature.Csv)' datatype='real' name='[order_frequency (customer_feature.csv)]' role='measure' type='quantitative' />
+      <column caption='Order Frequency' datatype='real' name='[order_frequency]' role='measure' type='quantitative' />
+      <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+      <column caption='Probability' datatype='real' name='[probability]' role='measure' type='quantitative' />
+      <column caption='Recency Days (Customer Feature.Csv)' datatype='integer' name='[recency_days (customer_feature.csv)]' role='measure' type='quantitative' />
+      <column caption='Recency Days' datatype='real' name='[recency_days]' role='measure' type='quantitative' />
+      <column caption='Tenure Days (Customer Feature.Csv)' datatype='integer' name='[tenure_days (customer_feature.csv)]' role='measure' type='quantitative' />
+      <column caption='Tenure Days' datatype='real' name='[tenure_days]' role='measure' type='quantitative' />
+      <column caption='Total Orders (Customer Feature.Csv)' datatype='integer' name='[total_orders (customer_feature.csv)]' role='measure' type='quantitative' />
+      <column caption='Total Orders' datatype='real' name='[total_orders]' role='measure' type='quantitative' />
+      <column caption='Total Spent (Customer Feature.Csv)' datatype='real' name='[total_spent (customer_feature.csv)]' role='measure' type='quantitative' />
+      <column caption='Total Spent' datatype='real' name='[total_spent]' role='measure' type='quantitative' />
+      <column caption='Value Segment' datatype='string' name='[value_segment]' role='dimension' type='nominal' />
+      <column-instance column='[prediction]' derivation='Attribute' name='[attr:prediction:ok]' pivot='key' type='ordinal' />
+      <column-instance column='[prediction]' derivation='Count' name='[cnt:prediction:ok]' pivot='key' type='ordinal' />
+      <column-instance column='[prediction]' derivation='CountD' name='[ctd:prediction:ok]' pivot='key' type='ordinal' />
+      <column-instance column='[avg_order_value (customer_feature.csv)]' derivation='None' name='[none:avg_order_value (customer_feature.csv):qk]' pivot='key' type='quantitative' />
+      <column-instance column='[customer_unique_id]' derivation='None' name='[none:customer_unique_id:nk]' pivot='key' type='nominal' />
+      <column-instance column='[prediction]' derivation='None' name='[none:prediction:ok]' pivot='key' type='ordinal' />
+      <column-instance column='[tenure_days (customer_feature.csv)]' derivation='None' name='[none:tenure_days (customer_feature.csv):qk]' pivot='key' type='quantitative' />
+      <column-instance column='[total_spent (customer_feature.csv)]' derivation='None' name='[none:total_spent (customer_feature.csv):qk]' pivot='key' type='quantitative' />
+      <column-instance aggregation-param='5' column='[prediction]' derivation='Percentile' name='[prc5:prediction:ok]' pivot='key' type='ordinal' />
+      <column-instance column='[prediction]' derivation='Sum' name='[sum:prediction:ok]' pivot='key' type='ordinal' />
+      <group hidden='true' name='[Exclusions (Avg Order Value (Customer Feature.Csv),Customer Unique Id,Prediction,Tenure Days (Customer Feature.Csv),Total Spent (Customer Feature.Csv))]' name-style='unqualified' user:auto-column='exclude'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[none:avg_order_value (customer_feature.csv):qk]' />
+          <groupfilter function='level-members' level='[none:customer_unique_id:nk]' />
+          <groupfilter function='level-members' level='[none:prediction:ok]' />
+          <groupfilter function='level-members' level='[none:tenure_days (customer_feature.csv):qk]' />
+          <groupfilter function='level-members' level='[none:total_spent (customer_feature.csv):qk]' />
+        </groupfilter>
+      </group>
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='C:/Users/ASHWAN~1/AppData/Local/Temp/TableauTemp/#TableauTemp_1t27p810frvvoj1e2vjmz031fra2.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='03/03/2026 11:20:07 AM' username='tableau_internal_user'>
+          <relation type='collection'>
+            <relation name='high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB' table='[Extract].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' type='table' />
+            <relation name='customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4' table='[Extract].[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]' type='table' />
+          </relation>
+          <cols>
+            <map key='[avg_order_value (customer_feature.csv)]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[avg_order_value]' />
+            <map key='[avg_order_value]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[avg_order_value]' />
+            <map key='[churn (customer_feature.csv)]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[churn]' />
+            <map key='[churn]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[churn]' />
+            <map key='[customer_unique_id]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[customer_unique_id]' />
+            <map key='[first_purchase_date]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[first_purchase_date]' />
+            <map key='[high_value_customer]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[high_value_customer]' />
+            <map key='[last_purchase_date]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[last_purchase_date]' />
+            <map key='[order_frequency (customer_feature.csv)]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[order_frequency]' />
+            <map key='[order_frequency]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[order_frequency]' />
+            <map key='[prediction]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[prediction]' />
+            <map key='[probability]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[probability]' />
+            <map key='[recency_days (customer_feature.csv)]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[recency_days]' />
+            <map key='[recency_days]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[recency_days]' />
+            <map key='[tenure_days (customer_feature.csv)]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[tenure_days]' />
+            <map key='[tenure_days]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[tenure_days]' />
+            <map key='[total_orders (customer_feature.csv)]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[total_orders]' />
+            <map key='[total_orders]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[total_orders]' />
+            <map key='[total_spent (customer_feature.csv)]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[total_spent]' />
+            <map key='[total_spent]' value='[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB].[total_spent]' />
+            <map key='[value_segment]' value='[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4].[value_segment]' />
+          </cols>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>total_orders</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[total_orders]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>total_orders</remote-alias>
+              <ordinal>0</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>total_spent</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[total_spent]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>total_spent</remote-alias>
+              <ordinal>1</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>5801</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>recency_days</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[recency_days]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>recency_days</remote-alias>
+              <ordinal>2</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>991</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_order_value</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_order_value]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>avg_order_value</remote-alias>
+              <ordinal>3</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>5829</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tenure_days</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tenure_days]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>tenure_days</remote-alias>
+              <ordinal>4</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>308</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>order_frequency</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[order_frequency]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>order_frequency</remote-alias>
+              <ordinal>5</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>128</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>churn</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[churn]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>churn</remote-alias>
+              <ordinal>6</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>high_value_customer</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[high_value_customer]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>high_value_customer</remote-alias>
+              <ordinal>7</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>probability</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[probability]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>probability</remote-alias>
+              <ordinal>8</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>prediction</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[prediction]</local-name>
+              <parent-name>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</parent-name>
+              <remote-alias>prediction</remote-alias>
+              <ordinal>9</ordinal>
+              <family>high_value_customer_predictions.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>customer_unique_id</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[customer_unique_id]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>customer_unique_id</remote-alias>
+              <ordinal>10</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>93335</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>total_orders</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[total_orders (customer_feature.csv)]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>total_orders</remote-alias>
+              <ordinal>11</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>total_spent</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[total_spent (customer_feature.csv)]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>total_spent</remote-alias>
+              <ordinal>12</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>19251</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>first_purchase_date</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[first_purchase_date]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>first_purchase_date</remote-alias>
+              <ordinal>13</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>93335</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>last_purchase_date</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[last_purchase_date]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>last_purchase_date</remote-alias>
+              <ordinal>14</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>93335</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>recency_days</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[recency_days (customer_feature.csv)]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>recency_days</remote-alias>
+              <ordinal>15</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1894</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>value_segment</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[value_segment]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>value_segment</remote-alias>
+              <ordinal>16</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_order_value</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_order_value (customer_feature.csv)]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>avg_order_value</remote-alias>
+              <ordinal>17</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>19111</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tenure_days</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[tenure_days (customer_feature.csv)]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>tenure_days</remote-alias>
+              <ordinal>18</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1859</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>order_frequency</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[order_frequency (customer_feature.csv)]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>order_frequency</remote-alias>
+              <ordinal>19</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1153</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>churn</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[churn (customer_feature.csv)]</local-name>
+              <parent-name>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</parent-name>
+              <remote-alias>churn</remote-alias>
+              <ordinal>20</ordinal>
+              <family>customer_feature.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[cnt:prediction:ok]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>2151</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>18667</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[prc5:prediction:ok]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>2151.0</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>0.0</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>18667.0</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[ctd:prediction:ok]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>2151</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>2</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>0</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>18667</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[sum:prediction:ok]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>0</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>4</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>3</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>2151</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>2</bucket>
+            </map>
+            <map to='#edc948'>
+              <bucket>6</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>1</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[attr:prediction:ok]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>1</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>%many-values%</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>0</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:prediction:ok]' type='palette'>
+            <map to='#2ca02c'>
+              <bucket>1</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>0</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>%null%</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;India&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='customer_feature.csv' id='customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4'>
+            <properties context=''>
+              <relation connection='textscan.11yklz30ds8vnw13zvtpl0suer2w' name='customer_feature.csv' table='[customer_feature#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='string' name='customer_unique_id' ordinal='0' />
+                  <column datatype='integer' name='total_orders' ordinal='1' />
+                  <column datatype='real' name='total_spent' ordinal='2' />
+                  <column datatype='datetime' name='first_purchase_date' ordinal='3' />
+                  <column datatype='datetime' name='last_purchase_date' ordinal='4' />
+                  <column datatype='integer' name='recency_days' ordinal='5' />
+                  <column datatype='string' name='value_segment' ordinal='6' />
+                  <column datatype='real' name='avg_order_value' ordinal='7' />
+                  <column datatype='integer' name='tenure_days' ordinal='8' />
+                  <column datatype='real' name='order_frequency' ordinal='9' />
+                  <column datatype='integer' name='churn' ordinal='10' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4' table='[Extract].[customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4]' type='table' />
+            </properties>
+          </object>
+          <object caption='high_value_customer_predictions.csv' id='high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB'>
+            <properties context=''>
+              <relation connection='textscan.07ltozm0h0r8zz14ae3uu0mumtty' name='high_value_customer_predictions.csv' table='[high_value_customer_predictions#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='real' name='total_orders' ordinal='0' />
+                  <column datatype='real' name='total_spent' ordinal='1' />
+                  <column datatype='real' name='recency_days' ordinal='2' />
+                  <column datatype='real' name='avg_order_value' ordinal='3' />
+                  <column datatype='real' name='tenure_days' ordinal='4' />
+                  <column datatype='real' name='order_frequency' ordinal='5' />
+                  <column datatype='integer' name='churn' ordinal='6' />
+                  <column datatype='integer' name='high_value_customer' ordinal='7' />
+                  <column datatype='real' name='probability' ordinal='8' />
+                  <column datatype='integer' name='prediction' ordinal='9' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB' table='[Extract].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[churn]' />
+              <expression op='[churn (customer_feature.csv)]' />
+            </expression>
+            <first-end-point object-id='high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB' />
+            <second-end-point object-id='customer_feature.csv_6C8C41BA065D4415B5807D23A0DCFCC4' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <edit-parameter-action caption='Parameter1' name='[Action1_FAB3CB5BCCE449ECA9AB44A88FD3269B]'>
+      <activation type='on-select' />
+      <source type='sheet' worksheet='Sheet 8' />
+      <agg-type type='min' />
+      <clear-option type='assign-fixed-value' value='r:::-1.6697148666021064' />
+      <params>
+        <param name='source-field' value='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days:qk]' />
+        <param name='target-parameter' value='[Parameters].[AxisStart]' />
+      </params>
+    </edit-parameter-action>
+    <edit-parameter-action caption='Parameter2' name='[Action2_034BE6904E9B47F9B2833D31DBC2C6A6]'>
+      <activation type='on-select' />
+      <source type='sheet' worksheet='Sheet 8' />
+      <agg-type type='min' />
+      <clear-option type='assign-fixed-value' value='r:::-1.7490311076629762' />
+      <params>
+        <param name='source-field' value='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days:qk]' />
+        <param name='target-parameter' value='[Parameters].[AxisStart 1]' />
+      </params>
+    </edit-parameter-action>
+  </actions>
+  <worksheets>
+    <worksheet name='Sheet 1'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontname='Tableau Bold' fontsize='18'>ACCURACY</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column caption='TP' datatype='integer' name='[Calculation_0631439277973504]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='TN' datatype='integer' name='[Calculation_0631439278272513]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 0 AND [high_value_customer] = 0 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='FP' datatype='integer' name='[Calculation_0631439278657538]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 0 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='FN' datatype='integer' name='[Calculation_0631439278768131]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 0 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='accuracy' datatype='real' default-format='p0.00%' name='[Calculation_0631439279230980]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278272513])) /&#13;&#10;(SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278272513]) + SUM([Calculation_0631439278657538]) + SUM([Calculation_0631439278768131]))' />
+            </column>
+            <column caption='High Value Customer' datatype='integer' name='[high_value_customer]' role='measure' type='quantitative' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_0631439279230980]' derivation='User' name='[usr:Calculation_0631439279230980:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='vertical-align' data-class='subtotal' scope='cols' value='center' />
+            <format attr='text-align' data-class='subtotal' scope='cols' value='center' />
+            <format attr='vertical-align' field='[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279230980:qk]' value='center' />
+            <format attr='text-align' field='[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279230980:qk]' value='center' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='background-color' data-class='subtotal' scope='cols' value='#ffffff' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-align' scope='cols' value='center' />
+            <format attr='wrap' scope='cols' value='on' />
+            <format attr='vertical-align' scope='cols' value='center' />
+            <format attr='text-orientation' scope='cols' value='0' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-style' data-class='total' value='solid' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279230980:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontalignment='0' fontsize='24'><![CDATA[[<[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279230980:qk]>]]]></run>
+                <run>Æ&#10;&#10;&#10;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{4BA5AFB4-36E4-46D0-A8F3-8467E119BBF1}' />
+    </worksheet>
+    <worksheet name='Sheet 2'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname='Tableau Bold' fontsize='18'>PRECISION</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column caption='TP' datatype='integer' name='[Calculation_0631439277973504]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='FP' datatype='integer' name='[Calculation_0631439278657538]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 0 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='precision' datatype='real' default-format='p0.00%' name='[Calculation_0631439279751173]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278657538]))' />
+            </column>
+            <column caption='High Value Customer' datatype='integer' name='[high_value_customer]' role='measure' type='quantitative' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_0631439279751173]' derivation='User' name='[usr:Calculation_0631439279751173:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279751173:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontalignment='0' fontsize='24'><![CDATA[[<[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279751173:qk]>]]]></run>
+                <run fontalignment='0'>Æ&#10;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{29CC2850-7E3F-467F-821D-FA926FDAF128}' />
+    </worksheet>
+    <worksheet name='Sheet 3'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname='Tableau Bold' fontsize='18'>RECALL</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column caption='TP' datatype='integer' name='[Calculation_0631439277973504]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='FN' datatype='integer' name='[Calculation_0631439278768131]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 0 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='recall' datatype='real' default-format='p0.00%' name='[Calculation_0631439279861766]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278768131]))' />
+            </column>
+            <column caption='High Value Customer' datatype='integer' name='[high_value_customer]' role='measure' type='quantitative' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_0631439279861766]' derivation='User' name='[usr:Calculation_0631439279861766:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='color' value='#1b1b1b' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279861766:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontalignment='0' fontsize='24'><![CDATA[[<[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279861766:qk]>]]]></run>
+                <run fontalignment='2'>Æ&#10;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='center' />
+                <format attr='vertical-align' value='center' />
+                <format attr='wrap' value='off' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{F6C6A78D-1533-483F-9696-E74C2EE51C7B}' />
+    </worksheet>
+    <worksheet name='Sheet 4'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname='Tableau Bold' fontsize='18'>F1 SCORE</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column caption='TP' datatype='integer' name='[Calculation_0631439277973504]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='FP' datatype='integer' name='[Calculation_0631439278657538]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 1 AND [high_value_customer] = 0 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='FN' datatype='integer' name='[Calculation_0631439278768131]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [prediction] = 0 AND [high_value_customer] = 1 THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='f1 score' datatype='real' default-format='p0.00%' name='[Calculation_0631439279939591]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='2 * ( &#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278657538]))) *&#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278768131])))&#13;&#10;)&#13;&#10;/&#13;&#10;(&#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278657538]))) +&#13;&#10;    (SUM([Calculation_0631439277973504]) / (SUM([Calculation_0631439277973504]) + SUM([Calculation_0631439278768131])))&#13;&#10;)' />
+            </column>
+            <column caption='High Value Customer' datatype='integer' name='[high_value_customer]' role='measure' type='quantitative' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_0631439279939591]' derivation='User' name='[usr:Calculation_0631439279939591:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279939591:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontalignment='0' fontsize='24'><![CDATA[[<[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439279939591:qk]>]]]></run>
+                <run>Æ&#10;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{C8422681-3A53-4268-8389-071A54E50286}' />
+    </worksheet>
+    <worksheet name='Sheet 5'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='20'>CONFUSION MATRIX</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column-instance column='[__tableau_internal_object_id__].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' pivot='key' type='quantitative' />
+            <column caption='high_value_customer_predictions.csv' datatype='table' name='[__tableau_internal_object_id__].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' role='measure' type='quantitative' />
+            <column caption='High Value Customer' datatype='integer' name='[high_value_customer]' role='measure' type='quantitative' />
+            <column-instance column='[high_value_customer]' derivation='None' name='[none:high_value_customer:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[prediction]' derivation='None' name='[none:prediction:ok]' pivot='key' type='ordinal' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' palette='orange_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' />
+              <text column='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontsize='16'>&lt;</run>
+                <run fontsize='16'>[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]</run>
+                <run fontsize='16'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-mode' value='all' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:ok]</rows>
+        <cols>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:high_value_customer:ok]</cols>
+      </table>
+      <simple-id uuid='{6B33398A-9A69-42FE-BC91-A3F5D440CD9B}' />
+    </worksheet>
+    <worksheet name='Sheet 6'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontname='Tw Cen MT'>CUSTOMER DISTRIBUTION </run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column-instance column='[__tableau_internal_object_id__].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' derivation='Count' name='[__tableau_internal_object_id__].[cum:cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' pivot='key' type='quantitative'>
+              <table-calc aggregation='Sum' ordering-type='Rows' type='CumTotal' />
+            </column-instance>
+            <column caption='high_value_customer_predictions.csv' datatype='table' name='[__tableau_internal_object_id__].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' role='measure' type='quantitative' />
+            <column-instance column='[__tableau_internal_object_id__].[high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB]' derivation='Count' name='[__tableau_internal_object_id__].[pcto:cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' type='PctTotal' />
+            </column-instance>
+            <column-instance column='[prediction]' derivation='None' name='[none:prediction:qk]' pivot='key' type='quantitative' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+            <encoding attr='color' center='0' field='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]' palette='green_blue_diverging_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Pie' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]' />
+              <wedge-size column='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cum:cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' />
+              <text column='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[pcto:cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='12'>&lt;</run>
+                <run bold='true' fontsize='12'>[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[pcto:cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]</run>
+                <run bold='true' fontsize='12'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='vertical-align' value='center' />
+                <format attr='text-align' value='center' />
+                <format attr='wrap' value='off' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-range-scope' value='table' />
+                <format attr='size' value='1.6591712236404419' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-mode' value='all' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+        <mark-labels>
+          <mark-label id='0' label-state='on'>
+            <tuple-reference>
+              <tuple-descriptor>
+                <pane-descriptor>
+                  <x-fields />
+                  <y-fields />
+                </pane-descriptor>
+                <columns>
+                  <field>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]</field>
+                  <field>[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cum:cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]</field>
+                  <field>[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[pcto:cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]</field>
+                </columns>
+              </tuple-descriptor>
+              <tuple>
+                <value>0</value>
+                <value>16516</value>
+                <value>0.88476991482294964</value>
+              </tuple>
+            </tuple-reference>
+          </mark-label>
+        </mark-labels>
+      </table>
+      <simple-id uuid='{C79D3849-24E0-411F-A345-92E0FA2930FE}' />
+    </worksheet>
+    <worksheet name='Sheet 7'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true'>High confidence predction on Behavioral sepration</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column caption='Avg Order Value' datatype='real' name='[avg_order_value]' role='measure' type='quantitative' />
+            <column-instance column='[avg_order_value]' derivation='None' name='[none:avg_order_value:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[prediction]' derivation='None' name='[none:prediction:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[probability]' derivation='None' name='[none:probability:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[tenure_days]' derivation='None' name='[none:tenure_days:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[total_spent]' derivation='None' name='[none:total_spent:qk]' pivot='key' type='quantitative' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+            <column caption='Probability' datatype='real' name='[probability]' role='measure' type='quantitative' />
+            <column caption='Tenure Days' datatype='real' name='[tenure_days]' role='measure' type='quantitative' />
+            <column caption='Total Spent' datatype='real' name='[total_spent]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:probability:qk]' included-values='in-range'>
+            <min>0.69999999999999996</min>
+            <max>1.0</max>
+          </filter>
+          <slices>
+            <column>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:probability:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent:qk]' field-type='quantitative' max='20.317122648942526' min='-0.78385767478563873' range-type='fixed' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days:qk]' field-type='quantitative' max='23.898448528561048' min='-1.4103087658400657' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]' />
+              <size column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:avg_order_value:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-transparency' value='173' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days:qk]</rows>
+        <cols>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent:qk]</cols>
+      </table>
+      <simple-id uuid='{37FBFB5F-7672-4E0F-BA5A-9A8C5003DDD1}' />
+    </worksheet>
+    <worksheet name='Sheet 8'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true'>Customer Behavioral Segmentation Based on Spending &amp; Tenure</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column caption='Avg Order Value (Customer Feature.Csv)' datatype='real' name='[avg_order_value (customer_feature.csv)]' role='measure' type='quantitative' />
+            <column caption='Customer Unique Id' datatype='string' name='[customer_unique_id]' role='dimension' type='nominal' />
+            <column-instance column='[avg_order_value (customer_feature.csv)]' derivation='None' name='[none:avg_order_value (customer_feature.csv):qk]' pivot='key' type='quantitative' />
+            <column-instance column='[customer_unique_id]' derivation='None' name='[none:customer_unique_id:nk]' pivot='key' type='nominal' />
+            <column-instance column='[prediction]' derivation='None' name='[none:prediction:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[probability]' derivation='None' name='[none:probability:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[tenure_days (customer_feature.csv)]' derivation='None' name='[none:tenure_days (customer_feature.csv):qk]' pivot='key' type='quantitative' />
+            <column-instance column='[total_spent (customer_feature.csv)]' derivation='None' name='[none:total_spent (customer_feature.csv):qk]' pivot='key' type='quantitative' />
+            <column caption='Prediction' datatype='integer' name='[prediction]' role='measure' type='quantitative' />
+            <column caption='Probability' datatype='real' name='[probability]' role='measure' type='quantitative' />
+            <column caption='Tenure Days (Customer Feature.Csv)' datatype='integer' name='[tenure_days (customer_feature.csv)]' role='measure' type='quantitative' />
+            <column caption='Total Spent (Customer Feature.Csv)' datatype='real' name='[total_spent (customer_feature.csv)]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:probability:qk]' included-values='in-range'>
+            <min>2.2204460492503099e-16</min>
+            <max>1.0</max>
+          </filter>
+          <slices>
+            <column>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:probability:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' field-type='quantitative' max='1500.0' min='0.0' range-type='fixed' scope='cols' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:ok]' />
+              <size column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:avg_order_value (customer_feature.csv):qk]' />
+              <lod column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:customer_unique_id:nk]' />
+            </encodings>
+            <trendline enable-confidence-bands='false' enable-instant-analytics='true' enabled='true' exclude-color='false' exclude-intercept='false' fit='linear' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='automatic' paired-id='refline8' probability='95' scope='per-pane' symmetric='false' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' z-order='7' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' enable-instant-analytics='true' formula='average' id='refline1' label-type='automatic' probability='95' scope='per-pane' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' z-order='1' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' enable-instant-analytics='true' formula='constant' id='refline2' label-type='automatic' scope='per-table' value='9.5899999999999999' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' z-order='2' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' enable-instant-analytics='true' formula='constant' id='refline3' label-type='automatic' scope='per-table' value='0' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' z-order='3' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' enable-instant-analytics='true' formula='constant' id='refline4' label-type='automatic' scope='per-table' value='9.5899999999999999' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' z-order='4' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' enable-instant-analytics='true' formula='constant' id='refline5' label-type='automatic' scope='per-table' value='0' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' z-order='5' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' enable-instant-analytics='true' formula='average' id='refline6' label-type='automatic' probability='95' scope='per-pane' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' z-order='8' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' enable-instant-analytics='true' formula='average' id='refline7' label-type='automatic' probability='95' scope='per-pane' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]' z-order='6' />
+            <reference-line axis-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' enable-instant-analytics='true' formula='max' id='refline8' label-type='automatic' paired-id='refline0' scope='per-pane' symmetric='false' value-column='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]' z-order='7' />
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true'><![CDATA[Customer Classification: <[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run bold='true'>Total Spend: </run>
+                <run bold='true'><![CDATA[<[federated.06t0wox1qly6ho18h6oep0426rcj].[attr:total_spent (customer_features.csv):qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run bold='true'>Tenure: </run>
+                <run bold='true'><![CDATA[<[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run bold='true'>Avg Order Value: </run>
+                <run bold='true'><![CDATA[<[federated.06t0wox1qly6ho18h6oep0426rcj].[none:avg_order_value (customer_feature.csv):qk]>]]></run>
+                <run>Æ&#10;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='2.066298246383667' />
+                <format attr='mark-transparency' value='147' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:tenure_days (customer_feature.csv):qk]</rows>
+        <cols>[federated.06t0wox1qly6ho18h6oep0426rcj].[none:total_spent (customer_feature.csv):qk]</cols>
+      </table>
+      <simple-id uuid='{E8107199-8668-405D-BBBD-07B56F39E97D}' />
+    </worksheet>
+    <worksheet name='Sheet 9'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname='Tableau Bold'>TOTAL CUSTOMERS</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='high_value_customer_predictions' name='federated.06t0wox1qly6ho18h6oep0426rcj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06t0wox1qly6ho18h6oep0426rcj'>
+            <column caption='TOTAL CUSTOMER' datatype='integer' name='[Calculation_0631439315230732]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNTD([customer_unique_id])' />
+            </column>
+            <column caption='Customer Unique Id' datatype='string' name='[customer_unique_id]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_0631439315230732]' derivation='User' name='[usr:Calculation_0631439315230732:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439315230732:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontalignment='0' fontsize='20'><![CDATA[[<[federated.06t0wox1qly6ho18h6oep0426rcj].[usr:Calculation_0631439315230732:qk]>]]]></run>
+                <run fontalignment='0'>Æ&#10;&#10;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{ECC281C0-3F57-4793-BB21-94AF79AC5F91}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Dashboard 1'>
+      <style />
+      <size sizing-mode='automatic' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98130' id='37' param='horz' type-v2='layout-flow' w='99156' x='422' y='935'>
+            <zone h='98130' id='17' param='horz' type-v2='layout-flow' w='93084' x='422' y='935'>
+              <zone h='98130' id='15' type-v2='layout-basic' w='93084' x='422' y='935'>
+                <zone h='6774' id='7' param='horz' type-v2='layout-flow' w='93084' x='422' y='935'>
+                  <zone forceUpdate='true' h='6774' id='8' type-v2='text' w='93084' x='422' y='935'>
+                    <formatted-text>
+                      <run fontcolor='#000000' fontname='Tableau Bold' fontsize='16'>Data-Driven Customer Segmentation and Revenue Optimization Analysis – Brazilian E-Commerce</run>
+                    </formatted-text>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='background-color' value='#c0c0c0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='19861' id='9' name='Sheet 2' w='14285' x='28146' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='19861' id='10' name='Sheet 1' w='16171' x='11975' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='background-color' value='#ffffff' />
+                  </zone-style>
+                </zone>
+                <zone h='19861' id='11' name='Sheet 3' w='11553' x='422' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='background-color' value='#ffffff' />
+                  </zone-style>
+                </zone>
+                <zone h='19861' id='12' name='Sheet 4' w='17281' x='42431' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='19861' id='13' name='Sheet 9' w='24899' x='59712' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='background-color' value='#ffffff' />
+                  </zone-style>
+                </zone>
+                <zone h='27687' id='14' name='Sheet 5' w='21810' x='422' y='27570'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='dotted' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='71495' id='29' is-fixed='true' type-v2='layout-basic' w='49787' x='43719' y='27570'>
+                  <zone h='71495' id='30' param='horz' type-v2='layout-flow' w='49787' x='43719' y='27570'>
+                    <zone h='71495' id='31' name='Sheet 8' w='49787' x='43719' y='27570'>
+                      <layout-cache minwidth='159' type-h='fixed' type-w='scalable' />
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='dotted' />
+                        <format attr='border-width' value='1' />
+                        <format attr='margin' value='4' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                </zone>
+                <zone h='43808' id='33' name='Sheet 7' w='43297' x='422' y='55257'>
+                  <layout-cache minwidth='152' type-h='fixed' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='dotted' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='19861' id='32' name='Sheet 8' pane-specification-id='1' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:ok]' type-v2='color' w='8895' x='84611' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='27687' id='38' param='horz' type-v2='layout-flow' w='21487' x='22232' y='27570'>
+                  <zone h='26519' id='39' name='Sheet 6' w='21487' x='22232' y='27570'>
+                    <layout-cache fixed-size-h='219' fixed-size-w='177' type-h='fixed' type-w='fixed' />
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='dashed' />
+                      <format attr='border-width' value='1' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                </zone>
+              </zone>
+            </zone>
+            <zone fixed-size='115' h='98130' id='36' is-fixed='true' param='vert' type-v2='layout-flow' w='6072' x='93506' y='935'>
+              <zone h='7594' id='18' name='Sheet 5' pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' type-v2='color' w='6072' x='93506' y='935'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7594' id='40' name='Sheet 6' pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]' type-v2='color' w='6072' x='93506' y='8529'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='2921' id='41' type-v2='text' w='6072' x='93506' y='16123'>
+                <formatted-text>
+                  <run fontname='Tableau Bold'>MODEL STATS</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='2150' minheight='2150' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='43' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98130' id='42' param='vert' type-v2='layout-flow' w='99156' x='422' y='935'>
+                <zone forceUpdate='true' h='6774' id='8' type-v2='text' w='93084' x='422' y='935'>
+                  <formatted-text>
+                    <run fontcolor='#000000' fontname='Tableau Bold' fontsize='16'>Data-Driven Customer Segmentation and Revenue Optimization Analysis – Brazilian E-Commerce</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#c0c0c0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='149' h='19861' id='11' is-fixed='true' name='Sheet 3' w='11553' x='422' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#ffffff' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='149' h='19861' id='10' is-fixed='true' name='Sheet 1' w='16171' x='11975' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#ffffff' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='149' h='19861' id='9' is-fixed='true' name='Sheet 2' w='14285' x='28146' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='149' h='19861' id='12' is-fixed='true' name='Sheet 4' w='17281' x='42431' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='151' h='19861' id='13' is-fixed='true' name='Sheet 9' w='24899' x='59712' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#ffffff' />
+                  </zone-style>
+                </zone>
+                <zone h='2921' id='41' type-v2='text' w='6072' x='93506' y='16123'>
+                  <formatted-text>
+                    <run fontname='Tableau Bold'>MODEL STATS</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='211' h='27687' id='14' is-fixed='true' name='Sheet 5' w='21810' x='422' y='27570'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='dotted' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7594' id='18' name='Sheet 5' pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' type-v2='color' w='6072' x='93506' y='935'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='202' h='26519' id='39' is-fixed='true' name='Sheet 6' w='21487' x='22232' y='27570'>
+                  <layout-cache fixed-size-h='219' fixed-size-w='177' type-h='fixed' type-w='fixed' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='dashed' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7594' id='40' name='Sheet 6' pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]' type-v2='color' w='6072' x='93506' y='8529'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='71495' id='31' is-fixed='true' name='Sheet 8' w='49787' x='43719' y='27570'>
+                  <layout-cache minwidth='159' type-h='fixed' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='dotted' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='19861' id='32' name='Sheet 8' pane-specification-id='1' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:ok]' type-v2='color' w='8895' x='84611' y='7709'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='43808' id='33' is-fixed='true' name='Sheet 7' w='43297' x='422' y='55257'>
+                  <layout-cache minwidth='152' type-h='fixed' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='dotted' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{72EA71A0-2CB6-49F9-AD4C-091B9EC1BDD5}' />
+    </dashboard>
+  </dashboards>
+  <windows show-side-pane='false' source-height='30'>
+    <window class='worksheet' name='Sheet 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{EAE2828B-D9FA-405F-94EE-C4858CCA502A}' />
+    </window>
+    <window class='worksheet' name='Sheet 2'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <floating-toolbar-visibility value='1' />
+      </viewpoint>
+      <simple-id uuid='{DD58D1FC-B5F0-4B8A-864A-10F5D89740BB}' />
+    </window>
+    <window class='worksheet' name='Sheet 3'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{9C8AFCB8-D1B5-4959-ABE1-28254AB044C2}' />
+    </window>
+    <window class='worksheet' name='Sheet 4'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4AE57E59-E567-4267-AB25-D8D39E415936}' />
+    </window>
+    <window class='worksheet' name='Sheet 5'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[__tableau_internal_object_id__].[cnt:high_value_customer_predictions.csv_65ABE0C82B6B4A1D8823B69B8D5502EB:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{B22B7A5E-B1EE-4E7C-8C92-B89FBFFFEB9D}' />
+    </window>
+    <window class='worksheet' name='Sheet 6'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{EB6752EF-5671-45F5-A513-E8092BD71EC8}' />
+    </window>
+    <window class='worksheet' name='Sheet 7'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:avg_order_value:qk]' type='size' />
+            <card pane-specification-id='0' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0402246A-86F2-4A70-AE40-84354A5DF83E}' />
+    </window>
+    <window class='worksheet' name='Sheet 8'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:prediction:ok]' type='color' />
+            <card pane-specification-id='1' param='[federated.06t0wox1qly6ho18h6oep0426rcj].[none:avg_order_value (customer_feature.csv):qk]' type='size' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0C85F02A-E311-403D-B7B1-9082FD2ADB1C}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Sheet 1' />
+        <viewpoint name='Sheet 2'>
+          <floating-toolbar-visibility value='1' />
+        </viewpoint>
+        <viewpoint name='Sheet 3' />
+        <viewpoint name='Sheet 4' />
+        <viewpoint name='Sheet 5' />
+        <viewpoint name='Sheet 6' />
+        <viewpoint name='Sheet 7'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Sheet 8'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Sheet 9' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{9C778403-8E7F-4814-83A8-645CEEC9F908}' />
+    </window>
+    <window class='worksheet' name='Sheet 9'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{A38A5C0E-3EC9-4541-BF01-11481E727CE2}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Dashboard 1' width='192'>
+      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
+    </thumbnail>
+  </thumbnails>
+</workbook>
